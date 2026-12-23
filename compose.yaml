@@ -6,7 +6,9 @@ services:
       POSTGRES_PASSWORD: shop
     volumes:
       - data:/var/lib/postgresql
+      - backup:/backup
       - ./sql:/sql:ro
 
 volumes:
   data:
+  backup:
