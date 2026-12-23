@@ -28,7 +28,7 @@ CREATE TABLE customers (
 CREATE TABLE orders (
     id           integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id  integer NOT NULL REFERENCES customers (id),
-    ordered_on   date NOT NULL DEFAULT current_date,
+    ordered_at   timestamptz NOT NULL DEFAULT now(),
     status       text NOT NULL DEFAULT 'new'
                  CHECK (status IN ('new', 'paid', 'sent', 'cancelled'))
 );
@@ -64,11 +64,19 @@ INSERT INTO customers (name, email, city, joined_on) VALUES
     ('Eko',   'eko@example.com',   NULL,       '2026-12-01'),
     ('Fitri', 'fitri@example.com', 'Jakarta',  '2026-12-15');
 
-INSERT INTO orders (customer_id, ordered_on, status) VALUES
-    (1, '2026-09-03', 'sent'), (2, '2026-09-15', 'sent'), (1, '2026-10-02', 'sent'),
-    (3, '2026-10-11', 'sent'), (2, '2026-10-20', 'sent'), (4, '2026-10-28', 'sent'),
-    (1, '2026-11-01', 'sent'), (3, '2026-11-12', 'sent'), (2, '2026-11-19', 'cancelled'),
-    (4, '2026-11-30', 'sent'), (1, '2026-12-04', 'paid'), (5, '2026-12-10', 'new');
+INSERT INTO orders (customer_id, ordered_at, status) VALUES
+    (1, '2026-09-03 10:15+07', 'sent'),
+    (2, '2026-09-15 19:40+07', 'sent'),
+    (1, '2026-10-02 08:05+07', 'sent'),
+    (3, '2026-10-11 13:30+07', 'sent'),
+    (2, '2026-10-20 21:10+07', 'sent'),
+    (4, '2026-10-28 16:45+07', 'sent'),
+    (1, '2026-11-01 00:20+07', 'sent'),
+    (3, '2026-11-12 11:00+07', 'sent'),
+    (2, '2026-11-19 20:25+07', 'cancelled'),
+    (4, '2026-11-30 09:50+07', 'sent'),
+    (1, '2026-12-04 14:35+07', 'paid'),
+    (5, '2026-12-10 06:30+07', 'new');
 
 INSERT INTO order_items (order_id, product_id, quantity, price)
 SELECT v.order_id, p.id, v.quantity, p.price
