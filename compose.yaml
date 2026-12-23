@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+    volumes:
+      - data:/var/lib/postgresql
+      - ./sql:/sql:ro
+
+volumes:
+  data:
