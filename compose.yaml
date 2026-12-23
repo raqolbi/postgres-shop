@@ -28,7 +28,19 @@ services:
     volumes:
       - replica:/var/lib/postgresql
 
+  # An older version, to practise moving to a new one: docker compose --profile upgrade up -d
+  old:
+    image: postgres:18
+    profiles: [upgrade]
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+    volumes:
+      - old:/var/lib/postgresql
+      - ./sql:/sql:ro
+
 volumes:
   data:
   backup:
   replica:
+  old:
