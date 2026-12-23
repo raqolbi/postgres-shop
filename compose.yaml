@@ -9,6 +9,26 @@ services:
       - backup:/backup
       - ./sql:/sql:ro
 
+  # A second server that follows the first one: docker compose --profile replica up -d
+  replica:
+    image: postgres:19
+    profiles: [replica]
+    user: postgres
+    environment:
+      PGPASSWORD: replica-secret
+    entrypoint:
+      - bash
+      - -c
+      - |
+        D=/var/lib/postgresql/19/docker
+        if [ ! -s "$$D/PG_VERSION" ]; then
+          pg_basebackup -h db -U repl -D "$$D" -R -S replica || exit 1
+        fi
+        exec postgres -D "$$D"
+    volumes:
+      - replica:/var/lib/postgresql
+
 volumes:
   data:
   backup:
+  replica:
